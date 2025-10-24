@@ -1,0 +1,38 @@
+<table border="1" cellpadding="5">
+  <h1 class="page-title">メニュー一覧</h1>
+  <tr>
+    <th>商品</th>
+    <th>価格</th>
+    <th>操作</th>
+  </tr>
+
+  <% @products.each do |product| %>
+    <tr>
+      <td style="text-align:left;">
+        <img src="https://placehold.jp/60x60.png" alt="商品画像" class="product-img">
+        <%= product.name %>
+      </td>
+      <td><%= product.price %>円</td>
+      <td>
+        <!-- 削除ボタン -->
+        <%= form_with url: product_path(product), method: :delete, data: { turbo: false }, local: true do %>
+          <%= submit_tag '削除', class: "btn btn-delete", data: { confirm: '削除してよろしいですか？' } %>
+        <% end %>
+
+        <!-- カートに追加 -->
+        <%= form_with url: cart_items_path, method: :post, data: { turbo: false }, local: true do %>
+          <%= hidden_field_tag 'cart_item[product_id]', product.id %>
+          <%= hidden_field_tag 'cart_item[quantity]', 1 %>
+          <%= submit_tag 'カートに追加', class: "btn btn-cart" %>
+        <% end %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+</table>
+
+<!-- ページ下部ボタン -->
+<div class="page-links">
+  <%= link_to '新しい商品を登録する', new_product_path, class: "page-btn" %>
+  <%= link_to 'カートを見る', cart_path(@cart), class: "page-btn" %>
+</div>

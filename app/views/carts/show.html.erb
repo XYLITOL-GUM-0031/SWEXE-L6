@@ -1,0 +1,33 @@
+<h1>ショッピングカート</h1>
+
+<% if @cart_items.any? %>
+  <table border="1" cellpadding="5">
+    <tr>
+      <th>商品名</th>
+      <th>価格</th>
+      <th>数量</th>
+      <th>小計</th>
+      <th>操作</th>
+    </tr>
+
+    <% @cart_items.each do |item| %>
+      <tr>
+        <td><%= item.product.name %></td>
+        <td><%= item.product.price %>円</td>
+        <td><%= item.quantity %></td>
+        <td><%= item.product.price * item.quantity %>円</td>
+        <td>
+          <%= button_to '削除', cart_item_path(item), method: :delete, data: { confirm: 'カートから削除しますか？' } %>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+
+  <h3>合計金額：<%= @total_price %>円</h3>
+<% else %>
+  <p>カートは空です。</p>
+<% end %>
+
+<p>
+  <%= link_to '商品一覧に戻る', products_path %>
+</p>

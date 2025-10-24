@@ -1,0 +1,19 @@
+<h1>カートに商品を追加</h1>
+
+<%= form_with(model: @cart_item, local: true) do |form| %>
+  <p>
+    <%= form.label :product_id, '商品を選択' %><br>
+    <%= form.collection_select :product_id, @products, :id, :name %>
+  </p>
+
+  <p>
+    <%= form.label :quantity, '数量' %><br>
+    <%= form.number_field :quantity, value: 1, min: 1 %>
+  </p>
+
+  <p>
+    <%= form.submit 'カートに追加する' %>
+  </p>
+<% end %>
+
+<p><%= link_to '商品一覧に戻る', products_path %></p>
